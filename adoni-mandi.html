@@ -101,6 +101,7 @@
       <button class="tab-btn" onclick="showTab('variance', this)">2. Mill Weight Variance</button>
       <button class="tab-btn" onclick="showTab('udhari', this)">3. Mill Udhari & WhatsApp</button>
       <button class="tab-btn" onclick="showTab('stock', this)">4. Godown Stock & GST</button>
+      <button class="tab-btn" onclick="showTab('pnl', this)">5. Day & Month P&L</button>
     </div>
 
     <!-- TAB 1: DAILY TAK PATTI -->
@@ -168,14 +169,31 @@
         </table>
       </div>
     </div>
+
+    <!-- TAB 5: DAY-WISE & MONTH-WISE P&L LEDGER -->
+    <div id="tab-pnl" class="panel">
+      <div class="preview-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span>Day-Wise & Month-Wise Trading Ledger (Commission + Margin - Weight Loss = Net Profit)</span>
+        <select id="pnl-view" style="width:auto;" onchange="renderPnL()">
+          <option value="day">Day-Wise Ledger</option>
+          <option value="month">Month-Wise Summary</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Period</th><th>Lots</th><th>Commission (₹)</th><th>Weight Variance (₹)</th><th>Net Profit / Loss (₹)</th></tr></thead>
+          <tbody id="pnl-body"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <script>
     const lots = [
-      { id: 'LOT-101', farmer: 'Ramesh Reddy (Yemmiganur)', comm: 'Cotton Kapas', qtl: 14.43, rate: 7250, commAmt: 2092, payable: 102046, mill: 'Sri Lakshmi Cotton Ginning', millQtl: 14.35, saleRate: 7450 },
-      { id: 'LOT-102', farmer: 'Basavaraj Gowda (Aspari)', comm: 'Cotton Kapas', qtl: 10.87, rate: 7300, commAmt: 1587, payable: 77404, mill: 'Rayalaseema Ginning & Pressing', millQtl: 10.87, saleRate: 7500 },
-      { id: 'LOT-103', farmer: 'Narasimhulu (Kosigi)', comm: 'Cotton Kapas', qtl: 19.27, rate: 7180, commAmt: 2767, payable: 134952, mill: 'Adoni Agro Cotton Mills', millQtl: 18.75, saleRate: 7380 },
-      { id: 'LOT-104', farmer: 'Veereshappa (Alur)', comm: 'Groundnut', qtl: 17.82, rate: 6400, commAmt: 2281, payable: 111167, mill: 'Tungabhadra Oil Mills', millQtl: 17.80, saleRate: 6600 },
+      { id: 'LOT-101', dt: '2026-11-26', farmer: 'Ramesh Reddy (Yemmiganur)', comm: 'Cotton Kapas', qtl: 14.43, rate: 7250, commAmt: 2092, payable: 102046, mill: 'Sri Lakshmi Cotton Ginning', millQtl: 14.35, saleRate: 7450 },
+      { id: 'LOT-102', dt: '2026-11-27', farmer: 'Basavaraj Gowda (Aspari)', comm: 'Cotton Kapas', qtl: 10.87, rate: 7300, commAmt: 1587, payable: 77404, mill: 'Rayalaseema Ginning & Pressing', millQtl: 10.87, saleRate: 7500 },
+      { id: 'LOT-103', dt: '2026-11-28', farmer: 'Narasimhulu (Kosigi)', comm: 'Cotton Kapas', qtl: 19.27, rate: 7180, commAmt: 2767, payable: 134952, mill: 'Adoni Agro Cotton Mills', millQtl: 18.75, saleRate: 7380 },
+      { id: 'LOT-104', dt: '2026-11-29', farmer: 'Veereshappa (Alur)', comm: 'Groundnut', qtl: 17.82, rate: 6400, commAmt: 2281, payable: 111167, mill: 'Tungabhadra Oil Mills', millQtl: 17.80, saleRate: 6600 },
     ];
 
     const bills = [
@@ -215,6 +233,7 @@
       const id = 'LOT-' + (101 + lots.length);
       lots.unshift({
         id,
+        dt: new Date().toISOString().slice(0, 10),
         farmer: document.getElementById('f-farmer').value || 'Walk-in Farmer',
         comm: document.getElementById('f-comm').value,
         qtl: m.qtl, rate: m.rate, commAmt: m.commAmt, payable: m.payable,
@@ -249,6 +268,7 @@
           const payable = Math.round(grossVal - commAmt - 400);
           lots.unshift({
             id: 'LOT-' + (101 + lots.length),
+            dt: new Date().toISOString().slice(0, 10),
             farmer, comm: comm || 'Cotton Kapas', qtl, rate: +rate || 0, commAmt, payable,
             mill: mill || 'Direct Mill', millQtl: +millQtl || qtl, saleRate: (+rate || 0) + 200
           });
@@ -302,6 +322,25 @@
       document.getElementById('kpi-qtl').textContent = totQtl.toFixed(2) + ' Qtl';
       document.getElementById('kpi-comm').textContent = fmt(totComm);
       document.getElementById('kpi-udhari').textContent = fmt(totUdh);
+      renderPnL();
+    }
+
+    function renderPnL() {
+      const mode = document.getElementById('pnl-view') ? document.getElementById('pnl-view').value : 'day';
+      const groups = {};
+      lots.forEach(l => {
+        const key = mode === 'month' ? (l.dt || '2026-11').slice(0, 7) : (l.dt || '2026-11-29');
+        if (!groups[key]) groups[key] = { count: 0, comm: 0, varAmt: 0 };
+        groups[key].count++;
+        groups[key].comm += l.commAmt;
+        groups[key].varAmt += (l.millQtl - l.qtl) * l.saleRate;
+      });
+      const rows = Object.entries(groups).sort((a, b) => b[0].localeCompare(a[0]));
+      document.getElementById('pnl-body').innerHTML = rows.length ? rows.map(([k, g]) => {
+        const net = g.comm + g.varAmt;
+        const cls = net >= 0 ? 'b-green' : 'b-red';
+        return `<tr><td><b>${k}</b></td><td>${g.count}</td><td>${fmt(g.comm)}</td><td>${fmt(g.varAmt)}</td><td><span class="badge ${cls}">${fmt(net)}</span></td></tr>`;
+      }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">No lots yet — add a Tak Patti or upload CSV.</td></tr>';
     }
 
     calcPreview();
