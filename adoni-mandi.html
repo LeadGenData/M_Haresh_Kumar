@@ -107,10 +107,11 @@
     <div id="tab-patti" class="panel active">
       <div class="preview-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span id="patti-live-math">Enter Gross Wt, Tare Wt, Moisture % & Rate to preview Net Farmer Payable live.</span>
-        <div style="display:flex;gap:6px;align-items:center;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <input type="file" id="csv-upload" accept=".csv" style="display:none" onchange="importCSV(event)" />
           <button class="btn-sm" onclick="document.getElementById('csv-upload').click()">📂 Upload Kanta / Tally CSV</button>
           <button class="btn-sm" onclick="downloadSampleCSV()">⬇ Sample CSV</button>
+          <button class="btn-sm" style="background:#fee2e2;color:#991b1b;" onclick="clearData()">🗑 Clear Demo Data</button>
         </div>
       </div>
       <div class="form-grid">
@@ -257,6 +258,14 @@
         alert('Auto-imported & reconciled ' + added + ' lots from CSV!');
       };
       reader.readAsText(file);
+    }
+
+    function clearData() {
+      lots.length = 0;
+      bills.length = 0;
+      const stockBody = document.querySelector('#tab-stock tbody');
+      if (stockBody) stockBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;">Cleared — add a Tak Patti or upload a CSV to populate.</td></tr>';
+      render();
     }
 
     function markPaid(idx) {
