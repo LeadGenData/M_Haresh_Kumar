@@ -155,7 +155,7 @@
     <!-- TAB 1: DAILY TAK PATTI -->
     <div id="tab-patti" class="panel active">
       <div class="preview-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <span id="patti-live-math">Enter Gross Wt, Tare Wt, Moisture % & Rate to preview Net Farmer Payable live.</span>
+        <div id="patti-live-math" style="width:100%;">Enter Gross Wt, Tare Wt, Moisture % & Rate to preview Net Farmer Payable live.</div>
         <div style="display:flex;gap:6px;align-items:center;width:100%;">
           <input type="file" id="csv-upload" accept=".csv" style="display:none" onchange="importCSV(event)" />
           <button class="btn-sm" style="flex:1;text-align:center;" onclick="document.getElementById('csv-upload').click()">📂 Upload CSV</button>
@@ -292,7 +292,12 @@
       const commAmt = grossVal * cp;
       const payable = grossVal - commAmt - h;
       document.getElementById('patti-live-math').innerHTML =
-        `Live Preview: <b>${qtl.toFixed(2)} Qtl</b> | Gross: <b>${fmt(grossVal)}</b> | Commission: <b>${fmt(commAmt)}</b> | Net Farmer Payable: <b>${fmt(payable)}</b>`;
+        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;width:100%;">` +
+        `<div>Net Qty: <b>${qtl.toFixed(2)} Qtl</b></div>` +
+        `<div>Gross: <b>${fmt(grossVal)}</b></div>` +
+        `<div>Commission: <b>${fmt(commAmt)}</b></div>` +
+        `<div>Net Payable: <b>${fmt(payable)}</b></div>` +
+        `</div>`;
       return { qtl: +qtl.toFixed(2), rate: r, commAmt: Math.round(commAmt), payable: Math.round(payable) };
     }
 
