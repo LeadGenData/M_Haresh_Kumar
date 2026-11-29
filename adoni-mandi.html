@@ -178,7 +178,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Lot ID</th><th>Farmer & Village</th><th>Commodity</th><th>Net Qtl</th><th>Rate/Qtl</th><th>Commission</th><th>Net Farmer Payable</th></tr></thead>
+          <thead><tr><th>Lot ID</th><th>Date</th><th>Farmer & Village</th><th>Commodity</th><th>Net Qtl</th><th>Rate/Qtl</th><th>Commission</th><th>Net Farmer Payable</th></tr></thead>
           <tbody id="patti-body"></tbody>
         </table>
       </div>
@@ -372,7 +372,7 @@
       let totQtl = 0, totComm = 0, totUdh = 0;
       document.getElementById('patti-body').innerHTML = lots.map(l => {
         totQtl += l.qtl; totComm += l.commAmt;
-        return `<tr><td><b>${l.id}</b></td><td>${l.farmer}</td><td>${l.comm}</td><td>${l.qtl.toFixed(2)} Qtl</td><td>${fmt(l.rate)}</td><td>${fmt(l.commAmt)}</td><td><b>${fmt(l.payable)}</b></td></tr>`;
+        return `<tr><td><b>${l.id}</b></td><td>${l.dt || ''}</td><td>${l.farmer}</td><td>${l.comm}</td><td>${l.qtl.toFixed(2)} Qtl</td><td>${fmt(l.rate)}</td><td>${fmt(l.commAmt)}</td><td><b>${fmt(l.payable)}</b></td></tr>`;
       }).join('');
 
       document.getElementById('var-body').innerHTML = lots.map(l => {
