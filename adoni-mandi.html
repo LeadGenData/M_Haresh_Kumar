@@ -158,13 +158,14 @@
         <div id="patti-live-math" style="width:100%;">Enter Gross Wt, Tare Wt, Moisture % & Rate to preview Net Farmer Payable live.</div>
         <div style="display:flex;gap:6px;align-items:center;width:100%;">
           <input type="file" id="csv-upload" accept=".csv" style="display:none" onchange="importCSV(event)" />
-          <button class="btn-sm" style="flex:1;text-align:center;" onclick="document.getElementById('csv-upload').click()">📂 Upload CSV</button>
-          <button class="btn-sm" style="flex:1;text-align:center;" onclick="downloadSampleCSV()">⬇ Sample</button>
-          <button class="btn-sm" style="flex:1;text-align:center;background:#fee2e2;color:#991b1b;" onclick="clearData()">🗑 Clear</button>
+          <button class="btn-sm" style="flex:1;text-align:center;white-space:nowrap;" onclick="document.getElementById('csv-upload').click()">📂 Upload</button>
+          <button class="btn-sm" style="flex:1;text-align:center;white-space:nowrap;" onclick="downloadSampleCSV()">⬇ Sample</button>
+          <button class="btn-sm" style="flex:1;text-align:center;white-space:nowrap;background:#fee2e2;color:#991b1b;" onclick="clearData()">🗑 Clear</button>
         </div>
       </div>
       <div class="form-grid">
         <div><label>Farmer & Village</label><input id="f-farmer" value="Ramesh Reddy (Yemmiganur)" /></div>
+        <div><label>Date</label><input id="f-date" type="date" /></div>
         <div><label>Commodity</label><select id="f-comm"><option>Cotton Kapas</option><option>Groundnut</option></select></div>
         <div><label>Bags</label><input id="f-bags" type="number" value="25" oninput="calcPreview()" /></div>
         <div><label>Gross Wt (Kg)</label><input id="f-gross" type="number" value="1600" oninput="calcPreview()" /></div>
@@ -306,7 +307,7 @@
       const id = 'LOT-' + (101 + lots.length);
       lots.unshift({
         id,
-        dt: new Date().toISOString().slice(0, 10),
+        dt: (document.getElementById('f-date') && document.getElementById('f-date').value) || new Date().toISOString().slice(0, 10),
         farmer: document.getElementById('f-farmer').value || 'Walk-in Farmer',
         comm: document.getElementById('f-comm').value,
         qtl: m.qtl, rate: m.rate, commAmt: m.commAmt, payable: m.payable,
@@ -417,6 +418,7 @@
       }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">No lots yet — add a Tak Patti or upload CSV.</td></tr>';
     }
 
+    if (document.getElementById('f-date')) document.getElementById('f-date').value = new Date().toISOString().slice(0, 10);
     calcPreview();
     render();
   </script>
