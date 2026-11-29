@@ -156,11 +156,11 @@
     <div id="tab-patti" class="panel active">
       <div class="preview-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span id="patti-live-math">Enter Gross Wt, Tare Wt, Moisture % & Rate to preview Net Farmer Payable live.</span>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;align-items:center;width:100%;">
           <input type="file" id="csv-upload" accept=".csv" style="display:none" onchange="importCSV(event)" />
-          <button class="btn-sm" onclick="document.getElementById('csv-upload').click()">📂 Upload Kanta / Tally CSV</button>
-          <button class="btn-sm" onclick="downloadSampleCSV()">⬇ Sample CSV</button>
-          <button class="btn-sm" style="background:#fee2e2;color:#991b1b;" onclick="clearData()">🗑 Clear All</button>
+          <button class="btn-sm" style="flex:1;text-align:center;" onclick="document.getElementById('csv-upload').click()">📂 Upload CSV</button>
+          <button class="btn-sm" style="flex:1;text-align:center;" onclick="downloadSampleCSV()">⬇ Sample</button>
+          <button class="btn-sm" style="flex:1;text-align:center;background:#fee2e2;color:#991b1b;" onclick="clearData()">🗑 Clear</button>
         </div>
       </div>
       <div class="form-grid">
