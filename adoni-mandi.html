@@ -23,11 +23,26 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 230px; flex: 0 0 230px; background: var(--navy-dark); color: #fff;
+      border-right: 2px solid var(--gold); padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sidebar .brand { font-size: 0.95rem; font-weight: 800; color: var(--gold); padding: 4px 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 10px 12px; border: none; background: transparent;
+      color: #cbd5e1; font-weight: 600; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--navy); color: #fff; border-left: 3px solid var(--gold); }
+    .main-area { flex: 1; min-width: 0; }
+    .menu-toggle { display: none; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 6px 10px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
     header {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-bottom: 3px solid var(--gold);
+      display: flex; align-items: center; gap: 12px;
     }
     header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3px; }
     header p { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
@@ -82,17 +97,23 @@
     .preview-box { background: #f1f5f9; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 10px; border-left: 4px solid var(--gold); }
     .table-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
     html, body { overflow-x: hidden; }
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      .sidebar {
+        position: fixed; left: -250px; top: 0; bottom: 0; z-index: 1000;
+        transition: left 0.2s ease; box-shadow: 4px 0 18px rgba(0,0,0,0.35);
+      }
+      .sidebar.open { left: 0; }
+      .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; }
+      .backdrop.open { display: block; }
       header { padding: 14px; }
-      header h1 { font-size: 1rem; line-height: 1.3; }
-      header p { font-size: 0.78rem; }
+      header h1 { font-size: 0.98rem; line-height: 1.3; }
+      header p { font-size: 0.76rem; }
       .container { margin: 12px auto; padding: 0 10px; }
       .kpis { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
       .kpi { padding: 10px 12px; }
       .kpi .lbl { font-size: 0.68rem; }
       .kpi .val { font-size: 1.15rem; }
-      .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; gap: 6px; }
-      .tab-btn { flex: 0 0 auto; padding: 8px 12px; font-size: 0.82rem; white-space: nowrap; }
       .panel { padding: 12px 10px; }
       .form-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
       .form-grid > div:first-child, .form-grid > div:last-child { grid-column: 1 / -1; }
@@ -103,26 +124,33 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1>ADONI APMC MANDI — PATTI, WEIGHT VARIANCE & UDHARI OS</h1>
-    <p>Live Demo App | Cotton Kapas & Groundnut Commission Agent Control Center</p>
-  </header>
+  <div class="backdrop" id="backdrop" onclick="toggleMenu()"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">⚜️ ADONI MANDI OS</div>
+      <button class="nav-btn active" onclick="showTab('patti', this)">1. Daily Tak Patti</button>
+      <button class="nav-btn" onclick="showTab('variance', this)">2. Mill Weight Variance</button>
+      <button class="nav-btn" onclick="showTab('udhari', this)">3. Mill Udhari & WhatsApp</button>
+      <button class="nav-btn" onclick="showTab('stock', this)">4. Godown Stock & GST</button>
+      <button class="nav-btn" onclick="showTab('pnl', this)">5. Day & Month P&L</button>
+    </aside>
 
-  <div class="container">
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Total Lots Traded</div><div class="val" id="kpi-lots">0</div></div>
-      <div class="kpi"><div class="lbl">Net Cotton Purchased</div><div class="val" id="kpi-qtl">0.00 Qtl</div></div>
-      <div class="kpi"><div class="lbl">Commission Earned</div><div class="val" id="kpi-comm">₹0</div></div>
-      <div class="kpi"><div class="lbl">Pending Mill Udhari</div><div class="val" id="kpi-udhari">₹0</div></div>
-    </div>
+    <div class="main-area">
+      <header>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <div>
+          <h1>ADONI APMC MANDI — PATTI, WEIGHT VARIANCE & UDHARI OS</h1>
+          <p>Cotton Kapas & Groundnut Commission Agent Control Center</p>
+        </div>
+      </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('patti', this)">1. Daily Tak Patti</button>
-      <button class="tab-btn" onclick="showTab('variance', this)">2. Mill Weight Variance</button>
-      <button class="tab-btn" onclick="showTab('udhari', this)">3. Mill Udhari & WhatsApp</button>
-      <button class="tab-btn" onclick="showTab('stock', this)">4. Godown Stock & GST</button>
-      <button class="tab-btn" onclick="showTab('pnl', this)">5. Day & Month P&L</button>
-    </div>
+      <div class="container">
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Total Lots Traded</div><div class="val" id="kpi-lots">0</div></div>
+          <div class="kpi"><div class="lbl">Net Cotton Purchased</div><div class="val" id="kpi-qtl">0.00 Qtl</div></div>
+          <div class="kpi"><div class="lbl">Commission Earned</div><div class="val" id="kpi-comm">₹0</div></div>
+          <div class="kpi"><div class="lbl">Pending Mill Udhari</div><div class="val" id="kpi-udhari">₹0</div></div>
+        </div>
 
     <!-- TAB 1: DAILY TAK PATTI -->
     <div id="tab-patti" class="panel active">
@@ -207,6 +235,7 @@
       </div>
     </div>
   </div>
+</div>
 
   <script>
     const DEFAULT_LOTS = [
@@ -235,11 +264,20 @@
 
     const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
 
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('backdrop').classList.toggle('open');
+    }
+
     function showTab(name, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('backdrop').classList.remove('open');
+      }
     }
 
     function calcPreview() {
