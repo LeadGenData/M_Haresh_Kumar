@@ -188,7 +188,7 @@
     <div id="tab-variance" class="panel">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Lot ID</th><th>Ginning / Oil Mill</th><th>Purchase Wt (Qtl)</th><th>Mill Kanta Wt (Qtl)</th><th>Variance (Qtl)</th><th>Impact (₹)</th><th>Status</th></tr></thead>
+          <thead><tr><th>Lot ID</th><th>Date</th><th>Ginning / Oil Mill</th><th>Purchase Wt (Qtl)</th><th>Mill Kanta Wt (Qtl)</th><th>Variance (Qtl)</th><th>Impact (₹)</th><th>Status</th></tr></thead>
           <tbody id="var-body"></tbody>
         </table>
       </div>
@@ -198,7 +198,7 @@
     <div id="tab-udhari" class="panel">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Bill No</th><th>Mill / Buyer</th><th>Bill Amt</th><th>Paid</th><th>Balance Due</th><th>Overdue</th><th>Baddi (1.5%/mo)</th><th>Action</th></tr></thead>
+          <thead><tr><th>Bill No</th><th>Due Date</th><th>Mill / Buyer</th><th>Bill Amt</th><th>Paid</th><th>Balance Due</th><th>Overdue</th><th>Baddi (1.5%/mo)</th><th>Action</th></tr></thead>
           <tbody id="udh-body"></tbody>
         </table>
       </div>
@@ -379,7 +379,7 @@
         const v = +(l.millQtl - l.qtl).toFixed(2);
         const imp = v * l.saleRate;
         const badge = v < -0.2 ? '<span class="badge b-red">ALERT: Weight Shortage</span>' : (v < 0 ? '<span class="badge b-amber">Minor Loss</span>' : '<span class="badge b-green">OK</span>');
-        return `<tr><td><b>${l.id}</b></td><td>${l.mill}</td><td>${l.qtl.toFixed(2)}</td><td>${l.millQtl.toFixed(2)}</td><td>${v.toFixed(2)}</td><td>${fmt(imp)}</td><td>${badge}</td></tr>`;
+        return `<tr><td><b>${l.id}</b></td><td>${l.dt || ''}</td><td>${l.mill}</td><td>${l.qtl.toFixed(2)}</td><td>${l.millQtl.toFixed(2)}</td><td>${v.toFixed(2)}</td><td>${fmt(imp)}</td><td>${badge}</td></tr>`;
       }).join('');
 
       document.getElementById('udh-body').innerHTML = bills.map((b, i) => {
@@ -389,7 +389,7 @@
         const msg = encodeURIComponent(`Namaste ${b.mill} team, Bill ${b.no} (Due ${b.due}) ka balance ₹${bal.toLocaleString('en-IN')} pending hai (${b.overdue} din overdue). Kripya aaj clear karein.`);
         const statusBadge = bal <= 0 ? '<span class="badge b-green">Paid</span>' : (b.overdue >= 15 ? `<span class="badge b-red">${b.overdue}d Overdue</span>` : `<span class="badge b-amber">${b.overdue}d Due</span>`);
         const actions = bal <= 0 ? 'Cleared' : `<a class="btn-wa" href="https://wa.me/?text=${msg}" target="_blank">WhatsApp</a> <button class="btn-sm" onclick="markPaid(${i})">Mark Paid</button>`;
-        return `<tr><td><b>${b.no}</b></td><td>${b.mill}</td><td>${fmt(b.amt)}</td><td>${fmt(b.paid)}</td><td><b>${fmt(bal)}</b></td><td>${statusBadge}</td><td>${fmt(baddi)}</td><td>${actions}</td></tr>`;
+        return `<tr><td><b>${b.no}</b></td><td>${b.due}</td><td>${b.mill}</td><td>${fmt(b.amt)}</td><td>${fmt(b.paid)}</td><td><b>${fmt(bal)}</b></td><td>${statusBadge}</td><td>${fmt(baddi)}</td><td>${actions}</td></tr>`;
       }).join('');
 
       document.getElementById('kpi-lots').textContent = lots.length;
