@@ -20,39 +20,27 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: #1e293b;
-      background: #f8fafc;
-      line-height: 1.45;
-      font-size: 13px;
+      background: #f1f5f9;
+      line-height: 1.38;
+      font-size: 11px;
     }
 
-    /* A4 PAGE CONTAINER */
     @page {
       size: A4 portrait;
-      margin: 0;
+      margin: 10mm 13mm;
     }
 
     .page {
       width: 210mm;
-      min-height: 297mm;
-      padding: 14mm 16mm;
-      margin: 18px auto;
+      padding: 11mm 14mm;
+      margin: 16px auto;
       background: #ffffff;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      position: relative;
-      page-break-after: always;
-    }
-
-    .page:last-child {
-      page-break-after: avoid;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
       body {
         background: #ffffff;
         margin: 0;
@@ -62,8 +50,7 @@
         margin: 0;
         box-shadow: none;
         width: 100%;
-        min-height: 100vh;
-        padding: 10mm 12mm;
+        padding: 0;
       }
 
       .no-print {
@@ -74,168 +61,145 @@
     /* PRINT ACTION BAR */
     .print-bar {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
+      bottom: 20px;
+      right: 20px;
       z-index: 1000;
-      display: flex;
-      gap: 12px;
     }
 
     .print-btn {
       background: #0f172a;
       color: #ffffff;
       border: 1px solid #334155;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      transition: 0.2s;
-    }
-
-    .print-btn:hover {
-      background: #2563eb;
-      transform: translateY(-2px);
     }
 
     /* HEADER */
     .header {
       border-bottom: 2px solid #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .name {
-      font-size: 26px;
+      font-size: 21px;
       font-weight: 800;
       color: #0f172a;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
     }
 
     .title {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
-      color: #2563eb;
+      color: #1e40af;
       margin-top: 2px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    .contact-info {
-      text-align: right;
-      font-size: 11px;
-      color: #475569;
-      line-height: 1.45;
+    .contact-bar {
+      margin-top: 5px;
+      font-size: 10.2px;
+      color: #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
     }
 
-    .contact-info a {
-      color: #2563eb;
+    .contact-bar a {
+      color: #1e40af;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
+    }
+
+    .sep {
+      color: #94a3b8;
     }
 
     /* SECTION STYLES */
     .section-title {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       color: #0f172a;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      border-bottom: 1.5px solid #cbd5e1;
-      padding-bottom: 3px;
-      margin-bottom: 8px;
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .section-title span {
-      color: #2563eb;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      margin-top: 9px;
     }
 
     .summary-text {
       color: #334155;
-      font-size: 12px;
-      line-height: 1.55;
-      margin-bottom: 10px;
-    }
-
-    /* CORE EXPERTISE GRID */
-    .expertise-list {
-      list-style-type: none;
-      margin-bottom: 10px;
-    }
-
-    .expertise-list li {
-      font-size: 12px;
-      color: #334155;
+      font-size: 10.7px;
+      line-height: 1.42;
       margin-bottom: 4px;
-      line-height: 1.5;
     }
 
-    .expertise-list strong {
+    /* CORE EXPERTISE & CERTS */
+    .clean-list {
+      list-style-type: disc;
+      padding-left: 15px;
+      color: #334155;
+      font-size: 10.5px;
+    }
+
+    .clean-list li {
+      margin-bottom: 2.5px;
+      line-height: 1.38;
+    }
+
+    .clean-list strong {
       color: #0f172a;
     }
 
     /* EXPERIENCE & PROJECTS */
     .item-block {
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .item-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 3px;
+      margin-bottom: 1px;
     }
 
     .item-title {
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 11.2px;
+      font-weight: 700;
       color: #0f172a;
     }
 
     .item-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #2563eb;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .item-role {
+      font-weight: 600;
+      font-size: 10.6px;
+      color: #1e40af;
+      margin-bottom: 3px;
     }
 
     .item-date {
-      font-size: 11px;
-      color: #64748b;
+      font-size: 10.2px;
+      color: #475569;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .project-title {
+      font-size: 10.8px;
       font-weight: 700;
-    }
-
-    .bullet-list {
-      list-style-type: square;
-      padding-left: 16px;
-      color: #334155;
-      font-size: 11.8px;
-    }
-
-    .bullet-list li {
-      margin-bottom: 3px;
-      line-height: 1.48;
-    }
-
-    .cert-list {
-      list-style: none;
-    }
-
-    .cert-list li {
-      font-size: 11.8px;
-      color: #334155;
-      margin-bottom: 4px;
-    }
-
-    .cert-list strong {
       color: #0f172a;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -243,147 +207,100 @@
 <body>
 
   <div class="print-bar no-print">
-    <button class="print-btn" onclick="window.print()">🖨️ Download / Print PDF</button>
+    <button class="print-btn" onclick="window.print()">Download / Print PDF</button>
   </div>
 
-  <!-- PAGE 1 -->
   <div class="page">
 
     <!-- HEADER -->
     <div class="header">
-      <div>
-        <div class="name">M. HARESH KUMAR</div>
-        <div class="title">Senior Data Operations Lead & Power BI Developer</div>
-      </div>
-      <div class="contact-info">
-        <div>📍 Bengaluru, India | 📞 +91 9663683773</div>
-        <div>📧 <a href="mailto:hareshmkumar9@gmail.com">hareshmkumar9@gmail.com</a></div>
-        <div>🌐 Portfolio: <a href="https://leadgendata.github.io/M_Haresh_Kumar/"
-            target="_blank">leadgendata.github.io/M_Haresh_Kumar/</a></div>
-        <div>💼 LinkedIn: <a href="https://www.linkedin.com/in/haresh-kumar-data-lead/"
-            target="_blank">linkedin.com/in/haresh-kumar-data-lead/</a></div>
+      <div class="name">M. HARESH KUMAR</div>
+      <div class="title">Senior Data Operations Lead &amp; Power BI Specialist | SQL &bull; DAX &bull; Snowflake</div>
+      <div class="contact-bar">
+        <span>Bengaluru, India</span><span class="sep">|</span>
+        <span>+91 9663683773</span><span class="sep">|</span>
+        <a href="mailto:hareshmkumar9@gmail.com">hareshmkumar9@gmail.com</a><span class="sep">|</span>
+        <a href="https://www.linkedin.com/in/haresh-kumar-data-lead/" target="_blank">linkedin.com/in/haresh-kumar-data-lead</a><span class="sep">|</span>
+        <a href="https://leadgendata.github.io/M_Haresh_Kumar/" target="_blank">leadgendata.github.io/M_Haresh_Kumar</a>
       </div>
     </div>
 
     <!-- PROFESSIONAL SUMMARY -->
-    <div class="section-title"><span>01</span> Professional Summary</div>
+    <div class="section-title">Professional Summary</div>
     <p class="summary-text">
-      Data and Analytics professional with <strong>14+ years of robust experience</strong> leading B2B data operations,
-      high-volume reporting delivery, and business intelligence pipelines. Expert at managing cross-functional execution
-      teams of <strong>15+ members</strong> to consistently meet strict data quality benchmarks and client SLAs. Combines
-      long-term operational leadership and large-scale data governance with hands-on relational data modeling (SQL Server),
-      cloud data warehousing (Snowflake Medallion architecture), and enterprise Power BI DAX semantic reporting.
+      Data and Analytics professional with <strong>14+ years of experience</strong> leading B2B data operations, high-volume reporting delivery, and business intelligence pipelines. Proven track record managing cross-functional teams of <strong>15+ members</strong> to meet strict data quality benchmarks and client SLAs. Combines operational governance with hands-on SQL Server querying, Snowflake Medallion architecture, Power BI DAX semantic modeling, and Python/Excel automation to eliminate manual reporting bottlenecks.
     </p>
 
     <!-- CORE EXPERTISE -->
-    <div class="section-title"><span>02</span> Core Expertise</div>
-    <ul class="expertise-list">
-      <li>• <strong>Operational Leadership:</strong> Project delivery execution, resource planning, and end-to-end team
-        SLA management.</li>
-      <li>• <strong>Data Quality Assurance & Reconciliation:</strong> Designing automated data cleansing, composite key
-        deduplication, and high-volume audit frameworks.</li>
-      <li>• <strong>Business Intelligence & Data Modeling:</strong> Star Schema design, Power BI DAX semantic models,
-        VertiPaq performance tuning, and executive dashboards.</li>
-      <li>• <strong>Database & Pipeline Systems:</strong> SQL Server relational querying, Snowflake Streams & Tasks (CDC),
-        and automated ETL validation pipelines.</li>
+    <div class="section-title">Core Expertise</div>
+    <ul class="clean-list">
+      <li><strong>Operational Leadership:</strong> Project delivery execution, resource planning, SOP governance, and end-to-end team SLA management (15+ members).</li>
+      <li><strong>Data Quality &amp; Reconciliation:</strong> Multi-gate validation rules, composite key deduplication, 200K–300K+ record batch audits, and ledger reconciliation.</li>
+      <li><strong>Business Intelligence &amp; Modeling:</strong> Star Schema dimensional modeling, Power BI DAX semantic models, VertiPaq tuning, and executive MIS dashboards.</li>
+      <li><strong>Database &amp; Automation Stack:</strong> SQL Server (CTEs, Window Functions, MERGE), Snowflake (Medallion, Streams &amp; Tasks), Python (pandas), and Excel VBA.</li>
     </ul>
 
     <!-- PROFESSIONAL EXPERIENCE -->
-    <div class="section-title"><span>03</span> Professional Experience</div>
+    <div class="section-title">Professional Experience</div>
 
-    <!-- Role 1 -->
     <div class="item-block">
       <div class="item-header">
-        <div>
-          <span class="item-title">Ariviga Technologies Pvt Ltd</span>
-          <span class="item-sub"> | Bengaluru, India</span>
-        </div>
-        <div class="item-date">July 2025 – Present</div>
+        <div><span class="item-title">Ariviga Technologies Pvt Ltd</span> <span class="item-sub">| Bengaluru, India</span></div>
+        <div class="item-date">July 2025 &ndash; Present</div>
       </div>
-      <div style="font-weight: 700; font-size: 12px; color: #0f172a; margin-bottom: 4px;">Data Consultant (Independent Project Engagements)</div>
-      <ul class="bullet-list">
-        <li><strong>Pipeline Architecture:</strong> Build and optimize data pipelines using SQL, Snowflake Streams, and
-          Tasks for automated, incremental data processing.</li>
-        <li><strong>Business Intelligence:</strong> Develop comprehensive Power BI dashboards for strategic KPI tracking
-          and business performance visibility.</li>
-        <li><strong>Workflow Optimization:</strong> Integrate multiple data sources and implement strong validation
-          checks across transformation layers to maximize reporting accuracy.</li>
+      <div class="item-role">Data Consultant (Independent Project Engagements)</div>
+      <ul class="clean-list">
+        <li><strong>Pipeline Architecture:</strong> Built and optimized data pipelines using SQL and Snowflake Streams &amp; Tasks for automated, incremental data processing.</li>
+        <li><strong>Business Intelligence:</strong> Developed Power BI dashboards and DAX KPI models for operational and financial performance visibility.</li>
+        <li><strong>Workflow Optimization:</strong> Integrated multi-source datasets with automated validation checks across transformation layers to improve reporting accuracy.</li>
       </ul>
     </div>
 
-    <!-- Role 2 -->
     <div class="item-block">
       <div class="item-header">
-        <div>
-          <span class="item-title">Innovays Business Services (Mailing Data Solutions)</span>
-          <span class="item-sub"> | India</span>
-        </div>
-        <div class="item-date">August 2010 – January 2025 (14 Yrs 6 Mos)</div>
+        <div><span class="item-title">Innovays Business Services (Mailing Data Solutions)</span> <span class="item-sub">| India</span></div>
+        <div class="item-date">August 2010 &ndash; January 2025 (14 Yrs 6 Mos)</div>
       </div>
-      <div style="font-weight: 700; font-size: 12px; color: #0f172a; margin-bottom: 4px;">Manager – Data & Delivery
-      </div>
-      <ul class="bullet-list">
-        <li><strong>Team Leadership:</strong> Led, trained, and allocated daily tasks for a core data operation and
-          reporting delivery team of 15+ members handling large enterprise client accounts.</li>
-        <li><strong>SQL & Data Operations:</strong> Queried relational databases and staging tables using SQL for batch
-          extractions; processed, validated, and normalized large datasets (200K–300K+ records monthly).</li>
-        <li><strong>BI & Process Automation:</strong> Architected Power Query and Power BI semantic models alongside
-          advanced Excel automation macros, reducing client reporting cycle times from 5 days down to 1 day.</li>
-        <li><strong>Quality Audits & Reconciliation:</strong> Introduced strict multi-gate data quality checks, composite
-          key deduplication, and reconciliation audits to eliminate final delivery discrepancies.</li>
+      <div class="item-role">Manager &ndash; Data &amp; Delivery</div>
+      <ul class="clean-list">
+        <li><strong>Team Leadership:</strong> Led, trained, and managed daily delivery SLAs for a 15+ member data operations and reporting team serving enterprise client accounts.</li>
+        <li><strong>SQL &amp; Data Operations:</strong> Queried relational databases and staging tables using SQL for batch extractions; validated and normalized 200K–300K+ records monthly.</li>
+        <li><strong>BI &amp; Process Automation:</strong> Built Power Query and Power BI semantic models alongside Excel VBA automation, reducing client reporting cycle time from 5 days to 1 day.</li>
+        <li><strong>Quality Audits &amp; Reconciliation:</strong> Implemented multi-gate data quality checks, composite key deduplication, and reconciliation audits to eliminate delivery discrepancies.</li>
       </ul>
     </div>
 
-  </div>
+    <!-- KEY PROJECTS -->
+    <div class="section-title">Key Data Architecture &amp; Modeling Projects</div>
 
-  <!-- PAGE 2 -->
-  <div class="page">
-
-    <!-- INDEPENDENT TECHNICAL PROJECTS -->
-    <div class="section-title"><span>04</span> Key Data Architecture & Modeling Projects</div>
-    <div style="font-size: 11.5px; color: #64748b; font-weight: 600; margin-bottom: 8px;">
-      Production-Ready Data Models, Auditing Engines & Semantic Systems
-    </div>
-
-    <!-- Project 1 -->
     <div class="item-block">
-      <div class="item-title" style="color: #2563eb;">1. Commercial 3-Way Quote-to-Invoice Reconciliation System</div>
-      <ul class="bullet-list">
-        <li>Architected a multi-table relational star schema (Jobs, Quotes, Purchase Orders, Subcontractor Invoices)
-          designed to audit operational cost leakage.</li>
-        <li>Engineered automated variance detection logic flagging job-costing discrepancies exceeding a 0.01% threshold
-          to alert operations before executive financial reports refresh.</li>
+      <div class="project-title">1. Commercial 3-Way Quote-to-Invoice Reconciliation System</div>
+      <ul class="clean-list">
+        <li>Designed a relational star schema (Jobs, Quotes, Purchase Orders, Subcontractor Invoices) with automated 0.01% variance detection before executive reporting refresh.</li>
       </ul>
     </div>
 
-    <!-- Project 2 -->
     <div class="item-block">
-      <div class="item-title" style="color: #2563eb;">2. Automated 3-Gate Data Cleansing & Reconciliation Pipeline</div>
-      <ul class="bullet-list">
-        <li>Developed a production data hygiene framework enforcing structural regex validation (non-printable characters,
-          format standardization), composite key deduplication, and taxonomy keyword mapping.</li>
-        <li>Implemented automated batch exception logging and SLA threshold triage for high-volume 200K+ record delivery batches.</li>
+      <div class="project-title">2. Automated 3-Gate Data Cleansing &amp; Reconciliation Pipeline</div>
+      <ul class="clean-list">
+        <li>Built a regex validation, composite key deduplication, and batch exception-logging framework for 200K+ record delivery batches.</li>
       </ul>
     </div>
 
-    <!-- Project 3 -->
     <div class="item-block">
-      <div class="item-title" style="color: #2563eb;">3. Enterprise Executive BI Semantic Engine</div>
-      <ul class="bullet-list">
-        <li>Engineered a high-performance Power BI semantic model utilizing Star Schema architecture, VertiPaq columnar
-          optimization, and complex DAX time-intelligence metrics.</li>
-        <li>Established automated data refresh governance and row-level reconciliation controls between staging datasets
-          and production reporting views.</li>
+      <div class="project-title">3. Enterprise Executive BI Semantic Engine</div>
+      <ul class="clean-list">
+        <li>Engineered a Star Schema Power BI semantic model with VertiPaq optimization, DAX time-intelligence, and row-level staging-to-production reconciliation controls.</li>
       </ul>
     </div>
 
-    <!-- VERIFIED TECHNICAL CERTIFICATIONS -->
-    <div class="section-title"><span>05</span> Verified Technical Certifications</div>
-    <ul class="cert-list">
-      <li>• <strong>HackerRank Verified Skill:</strong> Querying Data with Transact-SQL (Issued Feb 2025)</li>
-      <li>• <strong>Snowflake Academies:</strong> Hands-On Essentials: Data Applications | Data Warehousing Workshop | Collaboration & Cost Estimation</li>
-      <li>• <strong>Coursera Verified Credentials:</strong> Preparing Data for Analysis with Microsoft Excel</li>
-      <li>• <strong>Technical Specializations:</strong> Power BI DAX Semantic Modeling, Star Schema Design & Medallion Pipeline Architecture</li>
+    <!-- VERIFIED TECHNICAL CERTIFICATIONS & CREDENTIALS -->
+    <div class="section-title">Verified Technical Certifications &amp; Credentials</div>
+    <ul class="clean-list">
+      <li><strong>HackerRank Verified Skill:</strong> Querying Data with Transact-SQL (Issued Feb 2025)</li>
+      <li><strong>Snowflake Academies:</strong> Hands-On Essentials: Data Applications | Data Warehousing Workshop | Collaboration &amp; Cost Estimation</li>
+      <li><strong>Coursera Verified Credential:</strong> Preparing Data for Analysis with Microsoft Excel</li>
+      <li><strong>Technical Specializations:</strong> Power BI DAX Semantic Modeling, Star Schema Design &amp; Medallion Pipeline Architecture</li>
     </ul>
 
   </div>

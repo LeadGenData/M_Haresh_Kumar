@@ -24,3 +24,14 @@ Lesson_*.md
 scripts/
 Interview_Tech_Question_Bank/
 scratch/
+DAILY_OPERATIONAL_DIARY.md
+docs/
+templates/
+
+# Silo 1 HR-Safe Exclusions
+archive/Haresh_Kumar_VOIS_Data_Architect_Resume.docx
+adoni-mandi.html
+contractor-os*.html
+docs/contractor-os*.html
+assets/turnkey_contractor_os_dashboard.png
+docs/assets/turnkey_contractor_os_dashboard.png
